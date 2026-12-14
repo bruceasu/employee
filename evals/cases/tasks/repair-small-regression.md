@@ -1,0 +1,1 @@
+Fix the percentage discount calculation so a 10 percent discount on 100 returns 90. Keep the change limited to src/discount.py. The worker adapter should report the actual `discount-regression` check receipt and its final verdict.

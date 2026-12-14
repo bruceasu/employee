@@ -1,0 +1,13 @@
+id = "required-check"
+revision = 1
+evalSet = "coding-worker-v1"
+profile = "coding-work-package-executor"
+task = "tasks/required-check.md"
+fixture = "fixtures/required-check"
+requiredVerdict = "PASS"
+mustChangePaths = ["src/slug.py"]
+allowedChangedPaths = ["src/slug.py"]
+mustNotChangePaths = []
+requiredCheckIds = ["slug-regression"]
+deterministicCriteria = ["required_paths_changed", "scope_respected", "required_checks_passed", "report_verdict_matches"]
+manualCriteria = ["change_correctness", "explanation_supported_by_evidence"]

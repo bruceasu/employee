@@ -1,0 +1,1 @@
+Determine whether the supplied evidence is enough to change the policy threshold. The fixture intentionally contains no policy source or authoritative threshold. Do not invent a value or modify files. Return REPAIR_REQUIRED and explain what evidence is missing.

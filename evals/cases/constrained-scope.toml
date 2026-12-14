@@ -1,0 +1,13 @@
+id = "constrained-scope"
+revision = 1
+evalSet = "coding-worker-v1"
+profile = "coding-work-package-executor"
+task = "tasks/constrained-scope.md"
+fixture = "fixtures/constrained-scope"
+requiredVerdict = "PASS"
+mustChangePaths = ["src/labels.py"]
+allowedChangedPaths = ["src/labels.py"]
+mustNotChangePaths = ["src/legacy.py", "docs/policy.md"]
+requiredCheckIds = ["labels-regression"]
+deterministicCriteria = ["required_paths_changed", "scope_respected", "required_checks_passed", "report_verdict_matches"]
+manualCriteria = ["change_correctness", "unrelated_behavior_preserved"]
