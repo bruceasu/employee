@@ -1,0 +1,18 @@
+{
+  "name": "aiwde-general-agent",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.19.0"},
+  "scripts": {
+    "start": "node --experimental-strip-types src/main.ts",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.10.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@iarna/toml": "2.2.5",
+    "zod": "3.25.76"
+  }
+}

@@ -1,0 +1,36 @@
+# Coding Agent: Small Software review
+
+Based on `AIWDE-Coding-Agent.zip`. Keep the existing two actual runtimes (Codex App Server and the worker-owned API loop, with OpenAI/DeepSeek); do not add an engine, a framework, or a second Agent Loop. Reuse the existing AIWDE protocol, Skills and authority boundary. This is a targeted refactor, not a full rewrite.
+
+## Changes
+
+- The current integration edition defaults to software roles. Explicit `AIW_WORKER_SCOPE=workflow` serves native general workflows and Python discussion. The patched Plane passes workflow scope to its optional managed launcher. Scope is captured once in `WorkerConfig`, used for the capability set, prepared profile check and fingerprints. Role capability names come from the existing profiles plus the two reserved retired roles.
+- `ProcessSlot` calls `runtime.run(request, on_session)` directly. Removed the always-null runtime context and unused runtime client parameter; kept the small protocol because two implementations actually exist. Removed write-only cancellation state (the attempt's real callback remains). Managed startup uses an explicit registration callback instead of replacing the ControlPlaneClient class.
+- One JSON report parser now handles plain/fenced/terminal structured reports, rejects duplicate JSON fields, and detects contradictions between explicit verdict, blocked evidence and terminal marker. A request for input or a terminal REPAIR_REQUIRED cannot silently become PASS. Plain narrative reports still retain their existing PASS convention; neither that nor a structured PASS proves that the implementation or tests are correct.
+- Coding delivery prompt requires the simplest correct change for the current need, direct functions/data structures, standard libraries where appropriate, no speculative abstractions, wrappers, dependencies or unrelated rewrites. Existing authorized verification, focused diff, blocked-result reporting, and ordered effects/read-only batching remain in place. The prompt grants no additional tool authority.
+- Removed the unused direct `PyJWT[crypto]` dependency (no imports or usage in the supplied source); `openai-agents` and `openai` are retained for the API runtime. No new dependencies. A plain venv/pip installation is supported. No dependency lock was fabricated without access to the SDK packages.
+- Corrected stale test fixtures for OAuth response terminal text, SDK test-double module path, and the fingerprint test's file-name matcher. Added regression coverage for scope/default/fingerprints, Factory startup and report ambiguity. No production checks were relaxed to satisfy stale fixtures.
+
+## Run
+
+Python 3.11+, install the two declared SDK dependencies using the venv interpreter (`python -m pip install -r requirements.txt`), set the existing Worker/Control Plane/model configuration, then `python process_worker.py`. Agent Factory still uses `managed_worker.py`; `coding_worker.py` remains an explicit coding-only entry. `python -m unittest discover -s test -t .` runs the tests.
+
+Drain old workers before upgrading. Existing frozen attempts/checkpoints may require their original worker version and fingerprint; retain the previous ZIP. The current integration edition uses `AIW_WORKER_SCOPE=workflow` for native general tasks. Apply the separately supplied Control Plane patch. Existing sandbox and approval defaults were not changed; unguarded Codex danger-full-access is not host isolation, so use an independent isolated environment. The worker runtime signature is an internal change; all call sites in this archive were updated.
+
+## Validation
+
+Original full discovery: 192 entries, 169 passed, 1 skipped, 21 errors, 1 failed (SDK missing and stale fixtures). Revised full discovery: 198 entries, 184 passed, 1 skipped, 13 errors, 0 assertion failures. All remaining errors are missing `agents` (one is a test-module import error; tests in that module did not run). Focused regression suite: 50/50 passed, including OAuth SDK doubles, not real SDK integration. Python compileall passed. All 92 original Skill asset files are byte-identical. No live SDK/model, Codex App Server, Java control-plane, platform sandbox or real-task benchmark was run. This is a development review version, not a validated production upgrade. No claims of increased model success rate or major code-size reduction.
+
+## Keep vs simplify later
+
+The code includes substantial real requirements: leases, cancellation, guarded commands, frozen configuration, Git worktrees, handoff, model accounting and context management. These are not removed merely to make the code shorter. Before retiring alternate guarded modes, role assets or usage/outbox support, confirm which modes are actually used by the Java platform and measure real coding task failures. Avoid further abstract layers or speculative features.
+
+## Round 2: targeted runtime and lease review
+
+Based on `AIWDE-Coding-Agent-Small.zip`. Only three production Python files changed.
+
+- `openai_api_runtime.py`: one cleanup path covers model/tool initialization and execution; closes the model and API client even when setup fails. OAuth no longer creates an unused API client. DeepSeek native chat does not build an unused OpenAI provider. A history summary must pass no-tools validation before settling its model operation. A refusal is not overwritten by a later message and prevents tool dispatch. Preserve the existing final-message report format.
+- `execution_guard.py`: use one lookup for commands requiring an exact match in the frozen and current policies, shared by risk assessment and actual execution. Reuse the existing command evidence record. Compare an explicitly assigned workspace repository to the frozen snapshot before replacing input manifests; the previous comparison compared the snapshot to itself. No authorization or sandbox requirements are relaxed. Tasks without an explicit repository assignment retain their existing path.
+- `process_worker.py`: normalize network read/timeouts and malformed JSON into protocol errors. Serialize the two heartbeat paths, fail closed on invalid or failed heartbeat responses, cancel the current attempt and do not resume a lost lease. A successful empty HTTP response still becomes an empty dict; `stopRequested` retains its existing stop behavior.
+
+Tests: `python -m unittest test.test_small_review -v` (7 passed, 4 SDK-dependent tests skipped). Full discovery: 209 entries, 191 passed, 5 skipped, 13 errors, 0 assertion failures; all 13 errors are imports of the missing Agents SDK, including one failed test-module import. The 4 new SDK-dependent tests cover initialization failure, unused OAuth client, summary tool denial and refusal handling; they have not executed in this environment. Python compilation and all 92 original Skill asset hashes passed. No live model, SDK, Codex App Server or Java control-plane integration was performed. The three reviewed production files total 15 additional lines, not a size reduction: lease failure handling is necessary complexity. Existing fingerprints may change, so drain and retain prior frozen attempts before deploying. No new third-party dependencies, public task protocol, roles or guard privileges.

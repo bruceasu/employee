@@ -1,0 +1,1 @@
+Fix `normalize_slug` so leading/trailing whitespace is removed before spaces become hyphens. Keep the change limited to src/slug.py. Run the platform-authorized `slug-regression` check through the worker flow and report its actual receipt.

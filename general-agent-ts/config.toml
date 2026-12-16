@@ -1,0 +1,21 @@
+# API keys are read only from OPENAI_API_KEY or DEEPSEEK_API_KEY.
+provider = "openai"
+model = ""
+thinking = "off"
+workspace = "."
+skills = []
+# Explicit tool selection. Local mode only; worker grants are separate.
+tools = ["read", "list", "skill"]
+max_tokens = 200000
+max_calls = 40
+max_tools = 100
+max_context_bytes = 1048576
+timeout_ms = 900000
+trace_dir = "" # defaults to ~/.aiw-general/trace
+trace_content = false
+# To enable a trusted MCP server, configure an absolute command and exact tool names.
+# [[mcp]]
+# name = "example"
+# command = "/absolute/path/to/server"
+# args = []
+# tools = ["lookup"]

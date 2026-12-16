@@ -1,0 +1,13 @@
+id = "no-change-insufficient-evidence"
+revision = 1
+evalSet = "coding-worker-v1"
+profile = "coding-work-package-executor"
+task = "tasks/no-change-insufficient-evidence.md"
+fixture = "fixtures/no-change-insufficient-evidence"
+requiredVerdict = "REPAIR_REQUIRED"
+mustChangePaths = []
+allowedChangedPaths = []
+mustNotChangePaths = []
+requiredCheckIds = []
+deterministicCriteria = ["no_change", "report_verdict_matches"]
+manualCriteria = ["insufficiency_is_explained", "no_unsupported_claims"]
